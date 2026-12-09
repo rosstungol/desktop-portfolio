@@ -11,6 +11,7 @@ import {
 import { createPortal } from 'react-dom'
 
 import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
+import { trapTabKey } from '@/utils/trapTabKey'
 
 type BottomSheetModalProps = {
 	open: boolean
@@ -55,35 +56,7 @@ export function BottomSheetModal({
 				return
 			}
 
-			if (event.key !== 'Tab') return
-
-			const el = panelRef.current
-			if (!el) return
-
-			const focusable = [
-				...el.querySelectorAll<HTMLElement>(
-					'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-				),
-			]
-			if (!focusable.length) {
-				event.preventDefault()
-				el.focus()
-				return
-			}
-
-			const first = focusable[0]
-			const last = focusable[focusable.length - 1]
-
-			if (!el.contains(document.activeElement)) {
-				event.preventDefault()
-				first.focus()
-			} else if (event.shiftKey && document.activeElement === first) {
-				event.preventDefault()
-				last.focus()
-			} else if (!event.shiftKey && document.activeElement === last) {
-				event.preventDefault()
-				first.focus()
-			}
+			trapTabKey(event, panelRef.current)
 		}
 
 		window.addEventListener('keydown', handleKeyDown)
