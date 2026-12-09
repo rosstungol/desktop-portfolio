@@ -28,6 +28,12 @@ const INITIAL_FORM_DATA: ContactFormData = {
 	message: '',
 }
 
+// Web3Forms access keys are public. The literal keeps builds without a .env
+// working; when the env var is set it wins.
+const WEB3FORMS_ACCESS_KEY =
+	import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+	'5b41650a-1de2-4dbd-844e-3d4e089c2b54'
+
 export function ContactForm() {
 	const [isLoading, setIsLoading] = useState<boolean>(false)
 	const [formData, setFormData] = useState(INITIAL_FORM_DATA)
@@ -83,7 +89,7 @@ export function ContactForm() {
 
 		const payload = {
 			...dataValidation.data,
-			access_key: '5b41650a-1de2-4dbd-844e-3d4e089c2b54',
+			access_key: WEB3FORMS_ACCESS_KEY,
 		}
 
 		const json = JSON.stringify(payload)
