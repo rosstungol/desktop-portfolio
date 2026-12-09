@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 
 import type { SceneState } from '@/data/types'
+import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
 
 import type { WindowKey } from '../../data/types'
 import { useWindowStore } from '../../stores/window'
@@ -33,7 +34,14 @@ export function WindowWrapper<P extends object>(
 
 			gsap.killTweensOf(el)
 
+			const reduced = prefersReducedMotion()
+
 			if (isMinimized) {
+				if (reduced) {
+					el.style.display = 'none'
+					return
+				}
+
 				gsap.to(el, {
 					scale: 0.5,
 					opacity: 0,
@@ -45,6 +53,11 @@ export function WindowWrapper<P extends object>(
 				})
 			} else {
 				el.style.display = 'block'
+
+				if (reduced) {
+					gsap.set(el, { scale: 1, opacity: 1, y: 0 })
+					return
+				}
 
 				gsap.fromTo(
 					el,
@@ -100,7 +113,7 @@ export function WindowWrapper<P extends object>(
 				id={windowKey}
 				ref={ref}
 				style={windowPosition}
-				className='glass-bg card-border absolute left-1/2 min-h-50 min-w-125 -translate-x-1/2 overflow-hidden rounded-2xl bg-neutral-900/85 text-neutral-200 shadow-xl'
+				className='glass-bg card-border bg-surface-window text-fg absolute left-1/2 min-h-50 min-w-125 -translate-x-1/2 overflow-hidden rounded-2xl shadow-xl'
 			>
 				<Component {...props} />
 			</section>

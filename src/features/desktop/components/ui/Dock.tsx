@@ -4,6 +4,8 @@ import { useRef } from 'react'
 import { Tooltip } from 'react-tooltip'
 import { useShallow } from 'zustand/react/shallow'
 
+import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
+
 import { dockApps, windowIcons } from '../../data/constants'
 import { locations } from '../../data/constants/locations'
 import type { WindowKey } from '../../data/types'
@@ -26,7 +28,7 @@ export function Dock() {
 
 	useGSAP(() => {
 		const dock = dockRef.current
-		if (!dock) return
+		if (!dock || prefersReducedMotion()) return
 
 		// Pointer events can fire far faster than frames; coalesce them into one
 		// magnification pass per frame.

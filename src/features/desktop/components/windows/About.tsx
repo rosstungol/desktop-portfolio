@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { GridBackground } from '@/components/about/GridBackground'
 import { ChevronsRight } from '@/components/icons/huge'
 import { AboutGrid } from '@/screens/about/AboutGrid'
+import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
 
 import { WindowHeader } from '../wrapper/WindowHeader'
 import { WindowWrapper } from '../wrapper/WindowWrapper'
@@ -13,6 +14,11 @@ function About() {
 	const introRef = useRef<HTMLDivElement>(null)
 
 	const handleFadeOut = () => {
+		if (prefersReducedMotion()) {
+			setAboutIntro(false)
+			return
+		}
+
 		gsap.to(introRef.current, {
 			opacity: 0,
 			duration: 0.5,
@@ -25,11 +31,11 @@ function About() {
 		<>
 			<WindowHeader title='About' target='about' />
 			<div className='h-225 w-450'>
-				<div className='h-fit bg-neutral-950'>
+				<div className='bg-surface h-fit'>
 					{aboutIntro && (
 						<div
 							ref={introRef}
-							className='flex-center fixed top-13.5 bottom-0 left-0 z-30 w-full bg-neutral-950'
+							className='flex-center bg-surface fixed top-13.5 bottom-0 left-0 z-30 w-full'
 						>
 							<div className='noise grid-bg z-10 h-full w-full flex-col text-center'>
 								<h3 className='font-display mt-80 mb-2 text-8xl font-black tracking-tight'>
@@ -40,7 +46,7 @@ function About() {
 									type='button'
 									aria-label='Dismiss intro'
 									onClick={() => handleFadeOut()}
-									className='cursor-pointer border border-slate-100 p-2 transition-colors hover:bg-slate-100 hover:text-neutral-950'
+									className='border-line-strong hover:bg-action hover:text-fg-inverse cursor-pointer border p-2 transition-colors'
 								>
 									<ChevronsRight size={40} />
 								</button>
