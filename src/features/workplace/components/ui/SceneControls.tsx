@@ -55,7 +55,7 @@ export function SceneControls({
 					variant='secondary'
 					className={
 						orbitActive
-							? 'border-slate-100 bg-slate-100 text-neutral-950'
+							? 'border-line-strong bg-action text-fg-inverse'
 							: undefined
 					}
 					aria-label={

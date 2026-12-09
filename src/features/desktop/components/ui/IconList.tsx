@@ -50,8 +50,9 @@ export function IconList({ items, location }: IconListProps) {
 						)}
 						<p
 							className={cn(
-								'w-32 truncate text-neutral-200 text-xl',
-								location === 'desktop' && 'drop-shadow drop-shadow-neutral-900'
+								'w-32 truncate text-fg text-xl',
+								location === 'desktop' &&
+									'drop-shadow-[0_1px_2px_var(--color-surface-raised)]'
 							)}
 						>
 							{item.name}

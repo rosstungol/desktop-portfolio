@@ -20,10 +20,10 @@ export function DialogBox({
 }: CardProps) {
 	return (
 		<section
-			className='glass-bg card-border m-4 max-w-96 min-w-56 rounded-xl text-neutral-200'
+			className='glass-bg card-border text-fg m-4 max-w-96 min-w-56 rounded-xl'
 			{...props}
 		>
-			<div className='border-b border-slate-800 p-4'>
+			<div className='border-line border-b p-4'>
 				<h1 className='text-center font-mono font-bold text-pretty'>{title}</h1>
 			</div>
 			<div className='space-y-2 p-4 text-center text-pretty sm:p-6'>

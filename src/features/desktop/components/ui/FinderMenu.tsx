@@ -20,7 +20,7 @@ export function FinderMenu({ name, items }: FinderMenuProps) {
 
 	return (
 		<div className='mb-8'>
-			<h2 className='mb-2 text-xl font-semibold text-neutral-400'>{name}</h2>
+			<h2 className='text-fg-muted mb-2 text-xl font-semibold'>{name}</h2>
 			<ul className='flex flex-col gap-2'>
 				{items?.map((item) => (
 					<li key={item.id}>
@@ -30,8 +30,8 @@ export function FinderMenu({ name, items }: FinderMenuProps) {
 							aria-pressed={item.id === activeLocation?.id}
 							className={cn(
 								'flex w-full items-center gap-2 rounded-xl px-4 py-2',
-								'transition-colors hover:bg-blue-500/10',
-								item.id === activeLocation?.id && 'bg-blue-500/10 text-blue-400'
+								'transition-colors hover:bg-accent-muted',
+								item.id === activeLocation?.id && 'bg-accent-muted text-accent'
 							)}
 						>
 							{item.Icon && <item.Icon size={20} />}

@@ -24,7 +24,7 @@ function Resume() {
 						href={resume.filePath}
 						target='_blank'
 						rel='noopener noreferrer'
-						className='flex-center w-fit cursor-pointer gap-1.5 rounded-xl bg-slate-600/20 p-2 font-mono text-sm font-bold text-neutral-200 transition-colors hover:bg-slate-100 hover:text-neutral-950'
+						className='flex-center bg-action-muted text-fg hover:bg-action hover:text-fg-inverse w-fit cursor-pointer gap-1.5 rounded-xl p-2 font-mono text-sm font-bold transition-colors'
 					>
 						Open in new tab
 						<LinkSquare02 size={18} />
@@ -35,10 +35,10 @@ function Resume() {
 				<Document
 					file={resume.filePath}
 					loading={
-						<div className='p-4 text-center text-neutral-400'>Loading...</div>
+						<div className='text-fg-muted p-4 text-center'>Loading...</div>
 					}
 					error={
-						<div className='p-4 text-center text-red-400'>
+						<div className='text-danger p-4 text-center'>
 							Failed to load PDF
 						</div>
 					}

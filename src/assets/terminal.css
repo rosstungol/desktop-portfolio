@@ -1,7 +1,7 @@
 @layer components {
 	.terminal-input {
 		caret-shape: block;
-		caret-color: var(--neutral-200);
+		caret-color: var(--color-terminal-caret);
 		outline: none;
 	}
 
@@ -16,18 +16,18 @@
 	.output-section {
 		.subheading,
 		strong {
-			color: var(--light-sky-blue);
+			color: var(--color-terminal-accent);
 			font-weight: bold;
 		}
 	}
 
 	.prompt {
 		> .arrow {
-			color: var(--easter-green);
+			color: var(--color-terminal-success);
 		}
 
 		> .tilde {
-			color: var(--light-sky-blue);
+			color: var(--color-terminal-accent);
 		}
 	}
 }

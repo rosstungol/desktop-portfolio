@@ -44,9 +44,9 @@ export function MobileToast() {
 		<div
 			ref={toastRef}
 			role='status'
-			className='glass-bg card-border pointer-events-none fixed inset-x-0 bottom-8 z-20 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl px-4 py-2 text-neutral-200 select-none'
+			className='glass-bg card-border text-fg pointer-events-none fixed inset-x-0 bottom-8 z-20 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl px-4 py-2 select-none'
 		>
-			<span className='flex-center size-8 shrink-0 rounded-lg bg-slate-600/20'>
+			<span className='flex-center bg-action-muted size-8 shrink-0 rounded-lg'>
 				<Monitor size={18} />
 			</span>
 			<p className='font-mono text-xs leading-snug font-medium text-pretty'>

@@ -155,27 +155,27 @@ export function BottomSheetModal({
 				aria-labelledby={titleId}
 				tabIndex={-1}
 				style={{ opacity: 0 }}
-				className='fixed inset-x-0 top-12 bottom-0 z-40 flex w-dvw flex-col bg-neutral-950 text-neutral-50 shadow-2xl'
+				className='bg-surface text-fg-bright fixed inset-x-0 top-12 bottom-0 z-40 flex w-dvw flex-col shadow-2xl'
 			>
-				<header className='relative flex items-center justify-between border-b border-slate-800 p-4 text-xl select-none'>
+				<header className='border-line relative flex items-center justify-between border-b p-4 text-xl select-none'>
 					<div className='flex gap-3'>
 						<button
 							ref={closeRef}
 							type='button'
-							className='size-6 rounded-full bg-red-400'
+							className='bg-danger size-6 rounded-full'
 							aria-label='Close'
 							title='Close'
 							onClick={onClose}
 						/>
 						<button
 							type='button'
-							className='size-6 cursor-not-allowed rounded-full bg-yellow-400 opacity-50'
+							className='bg-warning size-6 cursor-not-allowed rounded-full opacity-50'
 							aria-label='Minimize unavailable'
 							disabled
 						/>
 						<button
 							type='button'
-							className='size-6 cursor-not-allowed rounded-full bg-green-400 opacity-50'
+							className='bg-success size-6 cursor-not-allowed rounded-full opacity-50'
 							aria-label='Maximize unavailable'
 							disabled
 						/>

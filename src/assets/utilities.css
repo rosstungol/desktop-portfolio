@@ -11,7 +11,8 @@
 }
 
 @utility glass-bg {
-	@apply bg-neutral-800/20 shadow-lg backdrop-blur-lg;
+	@apply shadow-lg backdrop-blur-lg;
+	background-color: var(--color-surface-glass);
 }
 
 @utility card-shadow {
@@ -27,7 +28,7 @@
 		inset: 0;
 		border-radius: inherit;
 		pointer-events: none;
-		box-shadow: inset 0 0 0 2px #1d293d;
+		box-shadow: inset 0 0 0 2px var(--color-line);
 		z-index: 10;
 	}
 }
@@ -41,7 +42,7 @@
 		inset: 0;
 		border-radius: inherit;
 		pointer-events: none;
-		box-shadow: inset 0 0 0 1px #45556c;
+		box-shadow: inset 0 0 0 1px var(--color-line-muted);
 		z-index: 10;
 	}
 }
@@ -49,22 +50,21 @@
 @utility grid-bg {
 	background-size: 120px 120px;
 	background-image:
-		linear-gradient(to right, rgba(70, 70, 70, 0.1) 1px, transparent 1px),
-		linear-gradient(to bottom, rgb(70, 70, 70, 0.1) 1px, transparent 1px);
+		linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
 }
 
 @utility noise {
 	--lines: 0.0003px;
-	--noise-color: rgba(98, 98, 98, 0.1);
 
 	background: repeating-radial-gradient(
 		circle at center,
-		var(--noise-color),
+		var(--color-noise),
 		var(--lines),
-		var(--noise-color),
+		var(--color-noise),
 		var(--lines),
-		#0000,
+		transparent,
 		calc(var(--lines) * 2),
-		#0000 0
+		transparent 0
 	);
 }

@@ -130,7 +130,7 @@ export function Dock() {
 					</div>
 				))}
 
-				<div className='h-16 w-0.5 bg-neutral-200/40' />
+				<div className='bg-separator h-16 w-0.5' />
 
 				{Object.entries(windows)
 					.filter(([, value]) => value.isOpen && value.isMinimized)

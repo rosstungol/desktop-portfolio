@@ -12,7 +12,7 @@ function Finder() {
 		<>
 			<WindowHeader title='Finder' target='finder' />
 			<div className='flex h-175 w-300'>
-				<aside className='m-3 w-72 rounded-lg bg-neutral-600/10 p-4'>
+				<aside className='bg-surface-subtle m-3 w-72 rounded-lg p-4'>
 					<FinderMenu name='Favorites' items={Object.values(locations)} />
 					<FinderMenu
 						name='Projects'

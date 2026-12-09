@@ -19,7 +19,7 @@ function LowOrbit() {
 					href={playground.lowOrbit.url}
 					target='_blank'
 					rel='noopener noreferrer'
-					className='absolute right-4 bottom-4 flex items-center gap-2 font-mono text-xl font-bold drop-shadow drop-shadow-neutral-900/80'
+					className='absolute right-4 bottom-4 flex items-center gap-2 font-mono text-xl font-bold drop-shadow-[0_1px_2px_var(--color-surface-raised)]'
 				>
 					Open in new tab
 					<SquareArrowOutUpRight size={18} />

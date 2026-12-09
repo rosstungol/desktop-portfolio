@@ -43,7 +43,7 @@ export function LoadingScreen({
 		<div ref={loadingRef} className='col-center'>
 			<img src='/images/desktop.avif' alt='desktop' className='mb-6 h-24' />
 			<div
-				className='h-1.5 w-40 overflow-hidden rounded border border-slate-800 bg-neutral-900'
+				className='border-line bg-surface-raised h-1.5 w-40 overflow-hidden rounded border'
 				role='progressbar'
 				aria-valuenow={progressRounded}
 				aria-valuemin={0}
@@ -51,7 +51,7 @@ export function LoadingScreen({
 				aria-label='Loading progress'
 			>
 				<div
-					className='h-full bg-slate-200'
+					className='bg-action-soft h-full'
 					style={{ width: `${progressRounded}%` }}
 				/>
 			</div>
