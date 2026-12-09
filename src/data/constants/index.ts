@@ -1,7 +1,7 @@
 import { Github, Linkedin } from '@/components/icons/huge'
 
 export const aboutText = [
-	"I'm a software engineer specializing in building modern, scalable web and mobile applications.",
+	'I’m a software engineer. I use this space to share things I’ve built.',
 ]
 
 export const socialLinks = [
