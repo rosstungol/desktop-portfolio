@@ -1,5 +1,6 @@
 import {
 	AlertCircleIcon,
+	ArrowLeftIcon,
 	BananaIcon,
 	BlocksIcon,
 	CheckmarkCircle01Icon,
@@ -23,6 +24,10 @@ import {
 
 import type { IconProps } from './HugeIcon'
 import { HugeIcon } from './HugeIcon'
+
+export function ArrowLeft(props: IconProps) {
+	return <HugeIcon icon={ArrowLeftIcon} {...props} />
+}
 
 export function Banana(props: IconProps) {
 	return <HugeIcon icon={BananaIcon} {...props} />
