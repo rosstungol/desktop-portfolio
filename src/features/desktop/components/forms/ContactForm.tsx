@@ -1,4 +1,4 @@
-import { type SyntheticEvent, useState } from 'react'
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react'
 import * as z from 'zod'
 
 import {
@@ -45,6 +45,11 @@ export function ContactForm() {
 		type: null,
 		message: '',
 	})
+	const statusTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+		undefined
+	)
+
+	useEffect(() => () => clearTimeout(statusTimerRef.current), [])
 
 	const handleChange = (
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -63,7 +68,8 @@ export function ContactForm() {
 	const showSubmitMessage = (type: 'success' | 'error', message: string) => {
 		setSubmitStatus({ type, message })
 
-		setTimeout(() => {
+		clearTimeout(statusTimerRef.current)
+		statusTimerRef.current = setTimeout(() => {
 			setSubmitStatus({
 				type: null,
 				message: '',
