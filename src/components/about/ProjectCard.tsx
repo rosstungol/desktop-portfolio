@@ -13,6 +13,7 @@ import { ArrowLeft, Github, Globe } from '@/components/icons/huge'
 import { playgroundList, projectsList } from '@/data/constants/projects'
 import type { Project } from '@/data/types'
 import { IconLink } from '@/features/desktop/components/ui/IconLink'
+import { useWindowStore } from '@/features/desktop/stores/window'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { cn } from '@/utils/cn'
 import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
@@ -26,6 +27,21 @@ const tabs = [
 ] as const
 
 type Selection = { project: Project; tab: string }
+
+function isFrontmost(
+	windows: Record<
+		string,
+		{ isOpen: boolean; isMinimized: boolean; zIndex: number }
+	>,
+	key: string
+) {
+	const target = windows[key]
+	if (!target?.isOpen || target.isMinimized) return false
+	return Object.entries(windows).every(
+		([id, w]) =>
+			id === key || !w.isOpen || w.isMinimized || w.zIndex <= target.zIndex
+	)
+}
 
 function ProjectDetails({
 	open,
@@ -41,6 +57,8 @@ function ProjectDetails({
 	const [mounted, setMounted] = useState(false)
 	const [container, setContainer] = useState<HTMLElement | null>(null)
 	const isMobile = useIsMobile()
+	const windows = useWindowStore((state) => state.windows)
+	const canTrapTab = isMobile ? open : isFrontmost(windows, 'about')
 	const panelRef = useRef<HTMLDivElement | null>(null)
 	const backdropRef = useRef<HTMLButtonElement | null>(null)
 	const backRef = useRef<HTMLButtonElement | null>(null)
@@ -73,12 +91,12 @@ function ProjectDetails({
 				return
 			}
 
-			trapTabKey(event, panelRef.current)
+			if (canTrapTab) trapTabKey(event, panelRef.current)
 		}
 
 		window.addEventListener('keydown', handleKeyDown, true)
 		return () => window.removeEventListener('keydown', handleKeyDown, true)
-	}, [mounted, open, onClose])
+	}, [mounted, open, onClose, canTrapTab])
 
 	useGSAP(() => {
 		const el = panelRef.current
