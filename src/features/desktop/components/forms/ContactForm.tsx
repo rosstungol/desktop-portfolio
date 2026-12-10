@@ -100,11 +100,11 @@ export function ContactForm() {
 
 		const json = JSON.stringify(payload)
 
+		const controller = new AbortController()
+		const timeoutId = setTimeout(() => controller.abort(), 10000)
+
 		try {
 			setIsLoading(true)
-
-			const controller = new AbortController()
-			const timeoutId = setTimeout(() => controller.abort(), 10000)
 
 			const res = await fetch('https://api.web3forms.com/submit', {
 				method: 'POST',
@@ -115,8 +115,6 @@ export function ContactForm() {
 				body: json,
 				signal: controller.signal,
 			})
-
-			clearTimeout(timeoutId)
 
 			const data = await res.json()
 
@@ -135,6 +133,7 @@ export function ContactForm() {
 				showSubmitMessage('error', 'Network error. Please try again.')
 			}
 		} finally {
+			clearTimeout(timeoutId)
 			setIsLoading(false)
 		}
 	}
