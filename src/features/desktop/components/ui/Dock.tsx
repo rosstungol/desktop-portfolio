@@ -4,6 +4,8 @@ import { useRef } from 'react'
 import { Tooltip } from 'react-tooltip'
 import { useShallow } from 'zustand/react/shallow'
 
+import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
+
 import { dockApps, windowIcons } from '../../data/constants'
 import { locations } from '../../data/constants/locations'
 import type { WindowKey } from '../../data/types'
@@ -53,16 +55,6 @@ export function Dock() {
 			})
 		}
 
-		const renderMagnification = () => {
-			frameId = 0
-			animateIcons(pointerX)
-		}
-
-		const handleMouseMove = (e: MouseEvent) => {
-			pointerX = e.clientX
-			if (frameId === 0) frameId = requestAnimationFrame(renderMagnification)
-		}
-
 		const resetIcons = () => {
 			// Cancel a pending frame so it cannot re-magnify after we reset.
 			if (frameId !== 0) {
@@ -81,6 +73,24 @@ export function Dock() {
 					overwrite: 'auto',
 				})
 			})
+		}
+
+		const renderMagnification = () => {
+			frameId = 0
+			if (prefersReducedMotion()) {
+				resetIcons()
+				return
+			}
+			animateIcons(pointerX)
+		}
+
+		const handleMouseMove = (e: MouseEvent) => {
+			if (prefersReducedMotion()) {
+				resetIcons()
+				return
+			}
+			pointerX = e.clientX
+			if (frameId === 0) frameId = requestAnimationFrame(renderMagnification)
 		}
 
 		dock.addEventListener('mousemove', handleMouseMove)
@@ -130,7 +140,7 @@ export function Dock() {
 					</div>
 				))}
 
-				<div className='h-16 w-0.5 bg-neutral-200/40' />
+				<div className='bg-separator h-16 w-0.5' />
 
 				{Object.entries(windows)
 					.filter(([, value]) => value.isOpen && value.isMinimized)

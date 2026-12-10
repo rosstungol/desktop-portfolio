@@ -22,9 +22,7 @@ function ImageViewer() {
 
 	const imageFallback: ReactNode = (
 		<div>
-			<p className='mx-auto my-10 text-2xl text-red-400'>
-				Failed to load image
-			</p>
+			<p className='text-danger mx-auto my-10 text-2xl'>Failed to load image</p>
 		</div>
 	)
 

@@ -4,8 +4,8 @@ import { SidebarCard } from '@/components/about/SidebarCard'
 
 export function AboutGrid() {
 	return (
-		<div className='about-grid noise p-4 text-neutral-50 has-hover:*:not-hover:opacity-50 md:p-6'>
-			<div className='sidebar transition-opacity'>
+		<div className='about-grid noise text-fg-bright p-4 has-hover:*:not-hover:opacity-50 md:p-6'>
+			<div className='sidebar mb-4 transition-opacity lg:mb-0'>
 				<SidebarCard />
 			</div>
 			<div className='works transition-opacity'>

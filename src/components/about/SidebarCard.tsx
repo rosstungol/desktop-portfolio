@@ -5,9 +5,7 @@ import { aboutText, resume, socialLinks } from '@/data/constants'
 import { useWindowStore } from '@/features/desktop/stores/window'
 import { useIsMobile } from '@/hooks/useIsMobile'
 
-import { GridCard } from './GridCard'
-
-const linkClassName = 'flex w-fit items-center gap-1 text-base lg:text-lg'
+const linkClassName = 'flex w-fit items-center gap-1 text-base lg:text-xl'
 
 export function SidebarCard() {
 	const openWindow = useWindowStore((state) => state.openWindow)
@@ -21,14 +19,14 @@ export function SidebarCard() {
 	}
 
 	return (
-		<GridCard className='flex h-full flex-col gap-2'>
+		<div className='flex h-full flex-col gap-2 overflow-hidden'>
 			<header>
 				<h3 className='font-display text-3xl font-black tracking-tight md:text-4xl'>
 					Ross Tungol
 				</h3>
 			</header>
 
-			<div className='mb-6'>
+			<div className='mb-2'>
 				{aboutText.map((item) => (
 					<p key={item} className='text-pretty md:text-2xl'>
 						{item}
@@ -36,7 +34,7 @@ export function SidebarCard() {
 				))}
 			</div>
 
-			<ul className='mt-auto flex flex-wrap gap-6'>
+			<ul className='mt-auto flex flex-wrap gap-4 lg:flex-col lg:gap-2'>
 				{socialLinks.map(({ link, label }) => (
 					<li key={label}>
 						<a
@@ -46,7 +44,7 @@ export function SidebarCard() {
 							rel='noopener noreferrer'
 						>
 							{label}
-							<SquareArrowOutUpRight size={18} />
+							<SquareArrowOutUpRight size={20} />
 						</a>
 					</li>
 				))}
@@ -59,10 +57,10 @@ export function SidebarCard() {
 						onClick={handleResumeClick}
 					>
 						Resume
-						<File size={18} />
+						<File size={20} />
 					</a>
 				</li>
 			</ul>
-		</GridCard>
+		</div>
 	)
 }

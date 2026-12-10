@@ -3,7 +3,7 @@
 		height: 100%;
 		width: 100%;
 		display: grid;
-		gap: 24px;
+		gap: 32px;
 
 		> .sidebar,
 		> .works {

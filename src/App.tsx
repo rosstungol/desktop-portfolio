@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import {
 	lazy,
 	startTransition,
+	Suspense,
 	useCallback,
 	useEffect,
 	useRef,
@@ -26,6 +27,7 @@ import {
 	completeWorkFocus,
 	initialWorkState,
 	requestWork,
+	type WorkState,
 } from './features/workplace/utils/workState'
 import { useIsMobile } from './hooks/useIsMobile'
 import { AboutGrid } from './screens/about/AboutGrid'
@@ -35,35 +37,47 @@ import { prefersReducedMotion } from './utils/prefersReducedMotion'
 const WorkplaceScene = lazy(
 	() => import('./features/workplace/components/scene/WorkplaceScene')
 )
+const ContactScreen = lazy(() =>
+	import('./screens/contact/ContactScreen').then((module) => ({
+		default: module.ContactScreen,
+	}))
+)
+
+type SheetKind = 'work' | 'contact'
 
 export function App() {
 	const [sceneState, setSceneState] = useState<SceneState>('loading')
 	const [progress, setProgress] = useState(0)
 	const [orbitActive, setOrbitActive] = useState(false)
-	const [work, setWork] = useState(initialWorkState)
+	const [sheet, setSheet] = useState<{ kind: SheetKind | null } & WorkState>({
+		kind: null,
+		...initialWorkState,
+	})
 	const [showMobileToast, setShowMobileToast] = useState(false)
 	const dimRef = useRef<HTMLDivElement | null>(null)
 	const isMobile = useIsMobile()
-	const workRequested = work.requested
-	const workOpen = work.open
+	const sheetOpen = sheet.open
 
 	const handleFocus = () => startTransition(() => setSceneState('focus'))
 	const handleIdle = () => startTransition(() => setSceneState('idle'))
 
-	const handleWork = () => {
-		if (work.requested || work.open) return
-		setWork((state) => requestWork(state, sceneState))
-		if (sceneState !== 'focus') handleFocus()
+	const openSheet = (kind: SheetKind) => {
+		if (sheet.open || (sheet.kind === kind && sheet.requested)) return
+		const next = requestWork(sheet, sceneState)
+		setSheet({ kind, ...next })
+		if (next.requested) handleFocus()
 	}
 
-	const handleWorkClose = () => {
-		setWork(closeWork())
+	const handleSheetClose = () => {
+		setSheet((state) => ({ ...state, ...closeWork() }))
 		handleIdle()
 	}
 
 	const handleFocusComplete = useCallback(() => {
-		setWork((state) =>
-			state.requested ? completeWorkFocus(state, isMobile) : state
+		setSheet((state) =>
+			state.requested
+				? { ...state, ...completeWorkFocus(state, isMobile) }
+				: state
 		)
 	}, [isMobile])
 
@@ -75,7 +89,7 @@ export function App() {
 		const el = dimRef.current
 		if (!el || !isMobile) return
 
-		const show = workRequested || workOpen
+		const show = sheet.requested || sheet.open
 		gsap.killTweensOf(el)
 		if (prefersReducedMotion()) {
 			gsap.set(el, { opacity: show ? 1 : 0 })
@@ -86,12 +100,12 @@ export function App() {
 			opacity: show ? 1 : 0,
 			...(show ? CAMERA_CONFIG.focus : CAMERA_CONFIG.pullBack),
 		})
-	}, [isMobile, workRequested, workOpen])
+	}, [isMobile, sheet.requested, sheet.open])
 
 	useEffect(() => {
 		if (!isMobile) {
 			setShowMobileToast(false)
-			setWork(closeWork())
+			setSheet({ kind: null, ...initialWorkState })
 		}
 	}, [isMobile])
 
@@ -99,7 +113,7 @@ export function App() {
 	const canStart = showSceneInstruction && !orbitActive
 
 	return (
-		<main inert={isMobile && workOpen}>
+		<main inert={isMobile && sheetOpen}>
 			{sceneState === 'loading' && (
 				<ViewTransition>
 					<div className='viewport-overlay z-30'>
@@ -146,23 +160,37 @@ export function App() {
 			{isMobile && (
 				<div
 					ref={dimRef}
-					className='pointer-events-none fixed inset-0 z-[15] bg-black/60'
+					className='bg-overlay pointer-events-none fixed inset-0 z-[15]'
 					style={{ opacity: 0 }}
 				/>
 			)}
 
 			{isMobile && sceneState !== 'loading' && (
-				<MobileOverlay onWork={handleWork} />
+				<MobileOverlay
+					onWork={() => openSheet('work')}
+					onContact={() => openSheet('contact')}
+				/>
 			)}
 			{isMobile && showMobileToast && <MobileToast />}
 
 			{isMobile && (
 				<BottomSheetModal
-					open={workOpen}
+					open={sheet.kind === 'work' && sheetOpen}
 					title='Work'
-					onClose={handleWorkClose}
+					onClose={handleSheetClose}
 				>
 					<AboutGrid />
+				</BottomSheetModal>
+			)}
+			{isMobile && (
+				<BottomSheetModal
+					open={sheet.kind === 'contact' && sheetOpen}
+					title='Contact'
+					onClose={handleSheetClose}
+				>
+					<Suspense fallback={null}>
+						<ContactScreen />
+					</Suspense>
 				</BottomSheetModal>
 			)}
 		</main>

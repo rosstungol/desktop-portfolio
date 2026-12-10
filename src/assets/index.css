@@ -14,7 +14,7 @@
 	--font-mono: 'Roboto Mono', monospace;
 	--font-display: 'Syne', sans-serif;
 
-	/* colors */
+	/* brand / scene */
 	--gondola: #240b1a;
 	--natural-black: #0b030a;
 	--champion-blue: #14152e;
@@ -22,7 +22,51 @@
 	--light-sky-blue: #7dcfff;
 	--easter-green: #9ece6a;
 
-	--neutral-200: #e5e5e5;
+	/* foreground */
+	--color-fg: #e5e7eb;
+	--color-fg-bright: #f9fafb;
+	--color-fg-muted: #9ca3af;
+	--color-fg-inverse: #030712;
+
+	/* surfaces */
+	--color-surface: #030712;
+	--color-surface-raised: #111827;
+	--color-surface-window: rgb(17 24 39 / 0.85);
+	--color-surface-window-muted: rgb(17 24 39 / 0.6);
+	--color-surface-glass: rgb(31 41 55 / 0.2);
+	--color-surface-subtle: rgb(75 85 99 / 0.1);
+	--color-overlay: rgb(0 0 0 / 0.6);
+
+	/* actions / interactive fills */
+	--color-action: #f3f4f6;
+	--color-action-soft: #e5e7eb;
+	--color-action-muted: rgb(75 85 99 / 0.2);
+	--color-separator: rgb(229 231 235 / 0.4);
+	--color-scrollbar-thumb: rgb(243 244 246 / 0.3);
+
+	/* status / accents */
+	--color-danger: #f87171;
+	--color-warning: #facc15;
+	--color-success: #4ade80;
+	--color-accent: #60a5fa;
+	--color-accent-muted: rgb(59 130 246 / 0.1);
+
+	/* lines / borders */
+	--color-line: #1f2937;
+	--color-line-strong: #f3f4f6;
+	--color-line-muted: #4b5563;
+	--color-line-subtle: #374151;
+	--color-line-subtle-hover: #6b7280;
+	--color-focus: var(--color-fg-muted);
+
+	/* terminal (semantic aliases for terminal palette) */
+	--color-terminal-accent: var(--light-sky-blue);
+	--color-terminal-success: var(--easter-green);
+	--color-terminal-caret: var(--color-fg);
+
+	/* decorative */
+	--color-grid-line: rgb(55 65 81 / 0.1);
+	--color-noise: rgb(75 85 99 / 0.1);
 
 	/* background */
 	--gradient-bg: linear-gradient(
@@ -73,6 +117,6 @@
 
 	::-webkit-scrollbar-thumb {
 		width: 8px;
-		@apply bg-neutral-100/30;
+		background: var(--color-scrollbar-thumb);
 	}
 }

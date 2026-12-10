@@ -1,4 +1,4 @@
-import { type SyntheticEvent, useState } from 'react'
+import { type SyntheticEvent, useEffect, useRef, useState } from 'react'
 import * as z from 'zod'
 
 import {
@@ -28,6 +28,12 @@ const INITIAL_FORM_DATA: ContactFormData = {
 	message: '',
 }
 
+// Web3Forms access keys are public. The literal keeps builds without a .env
+// working; when the env var is set it wins.
+const WEB3FORMS_ACCESS_KEY =
+	import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+	'5b41650a-1de2-4dbd-844e-3d4e089c2b54'
+
 export function ContactForm() {
 	const [isLoading, setIsLoading] = useState<boolean>(false)
 	const [formData, setFormData] = useState(INITIAL_FORM_DATA)
@@ -39,6 +45,11 @@ export function ContactForm() {
 		type: null,
 		message: '',
 	})
+	const statusTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+		undefined
+	)
+
+	useEffect(() => () => clearTimeout(statusTimerRef.current), [])
 
 	const handleChange = (
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -57,7 +68,8 @@ export function ContactForm() {
 	const showSubmitMessage = (type: 'success' | 'error', message: string) => {
 		setSubmitStatus({ type, message })
 
-		setTimeout(() => {
+		clearTimeout(statusTimerRef.current)
+		statusTimerRef.current = setTimeout(() => {
 			setSubmitStatus({
 				type: null,
 				message: '',
@@ -83,16 +95,16 @@ export function ContactForm() {
 
 		const payload = {
 			...dataValidation.data,
-			access_key: '5b41650a-1de2-4dbd-844e-3d4e089c2b54',
+			access_key: WEB3FORMS_ACCESS_KEY,
 		}
 
 		const json = JSON.stringify(payload)
 
+		const controller = new AbortController()
+		const timeoutId = setTimeout(() => controller.abort(), 10000)
+
 		try {
 			setIsLoading(true)
-
-			const controller = new AbortController()
-			const timeoutId = setTimeout(() => controller.abort(), 10000)
 
 			const res = await fetch('https://api.web3forms.com/submit', {
 				method: 'POST',
@@ -103,8 +115,6 @@ export function ContactForm() {
 				body: json,
 				signal: controller.signal,
 			})
-
-			clearTimeout(timeoutId)
 
 			const data = await res.json()
 
@@ -123,27 +133,28 @@ export function ContactForm() {
 				showSubmitMessage('error', 'Network error. Please try again.')
 			}
 		} finally {
+			clearTimeout(timeoutId)
 			setIsLoading(false)
 		}
 	}
 
 	return (
 		<div className='relative'>
-			<p className='mb-4 text-xl'>
-				If you have opportunities, feel free to reach out! You can reach me by
-				filling out the form below.
+			<p className='mb-4 text-base lg:text-xl'>
+				Have something in mind? Drop me a line below.
 			</p>
-			<form onSubmit={onSubmit} className='space-y-8'>
+			<form onSubmit={onSubmit} className='space-y-5 lg:space-y-8'>
 				<div className='flex flex-col gap-2'>
-					<div className='flex items-center justify-between'>
-						<label htmlFor='name' className='text-xl font-bold'>
+					<div className='flex items-center justify-between gap-3'>
+						<label htmlFor='name' className='text-base font-bold lg:text-xl'>
 							Name
 						</label>
-						{formErrors.name && (
-							<p id='name-error' className='text-xl text-red-400'>
-								{formErrors.name}
-							</p>
-						)}
+						<p
+							id='name-error'
+							className='text-danger min-h-5 text-sm lg:min-h-7 lg:text-xl'
+						>
+							{formErrors.name}
+						</p>
 					</div>
 					<input
 						id='name'
@@ -152,22 +163,23 @@ export function ContactForm() {
 						value={formData.name}
 						onChange={handleChange}
 						placeholder='Juan dela Cruz'
-						className='rounded-lg border-2 border-slate-600 p-2 text-2xl transition-colors hover:border-slate-100 focus:border-slate-100 focus:ring-2 focus:ring-slate-400 focus:outline-none'
+						className='border-line-muted hover:border-line-strong focus:border-line-strong focus:ring-focus rounded-lg border-2 p-2 text-base transition-colors focus:ring-2 focus:outline-none lg:text-2xl'
 						aria-invalid={!!formErrors.name}
 						aria-describedby={formErrors.name ? 'name-error' : undefined}
 					/>
 				</div>
 
 				<div className='flex flex-col gap-2'>
-					<div className='flex items-center justify-between'>
-						<label htmlFor='email' className='text-xl font-bold'>
+					<div className='flex items-center justify-between gap-3'>
+						<label htmlFor='email' className='text-base font-bold lg:text-xl'>
 							Email
 						</label>
-						{formErrors.email && (
-							<p id='email-error' className='text-xl text-red-400'>
-								{formErrors.email}
-							</p>
-						)}
+						<p
+							id='email-error'
+							className='text-danger min-h-5 text-sm lg:min-h-7 lg:text-xl'
+						>
+							{formErrors.email}
+						</p>
 					</div>
 					<input
 						id='email'
@@ -176,22 +188,23 @@ export function ContactForm() {
 						value={formData.email}
 						onChange={handleChange}
 						placeholder='you@example.com'
-						className='rounded-lg border-2 border-slate-600 p-2 text-2xl transition-colors hover:border-slate-100 focus:border-slate-100 focus:ring-2 focus:ring-slate-400 focus:outline-none'
+						className='border-line-muted hover:border-line-strong focus:border-line-strong focus:ring-focus rounded-lg border-2 p-2 text-base transition-colors focus:ring-2 focus:outline-none lg:text-2xl'
 						aria-invalid={!!formErrors.email}
 						aria-describedby={formErrors.email ? 'email-error' : undefined}
 					/>
 				</div>
 
 				<div className='flex flex-col gap-2'>
-					<div className='flex items-center justify-between'>
-						<label htmlFor='message' className='text-xl font-bold'>
+					<div className='flex items-center justify-between gap-3'>
+						<label htmlFor='message' className='text-base font-bold lg:text-xl'>
 							Message
 						</label>
-						{formErrors.message && (
-							<p id='message-error' className='text-xl text-red-400'>
-								{formErrors.message}
-							</p>
-						)}
+						<p
+							id='message-error'
+							className='text-danger min-h-5 text-sm lg:min-h-7 lg:text-xl'
+						>
+							{formErrors.message}
+						</p>
 					</div>
 					<textarea
 						id='message'
@@ -199,36 +212,29 @@ export function ContactForm() {
 						value={formData.message}
 						onChange={handleChange}
 						placeholder='Write your message here...'
-						className='resize-none rounded-lg border-2 border-slate-600 p-2 text-2xl transition-colors hover:border-slate-100 focus:border-slate-100 focus:ring-2 focus:ring-slate-400 focus:outline-none'
+						className='border-line-muted hover:border-line-strong focus:border-line-strong focus:ring-focus resize-none rounded-lg border-2 p-2 text-base transition-colors focus:ring-2 focus:outline-none lg:text-2xl'
 						aria-invalid={!!formErrors.message}
 						aria-describedby={formErrors.message ? 'message-error' : undefined}
 						rows={5}
 					/>
 				</div>
 
-				{submitStatus.type && (
-					<p
-						className={cn(
-							'absolute right-0 bottom-10 flex items-center gap-2 text-xl',
-							submitStatus.type === 'success'
-								? 'text-green-400'
-								: 'text-red-400'
-						)}
-					>
-						{submitStatus.type === 'success' ? (
-							<CircleCheck />
-						) : (
-							<CircleAlert />
-						)}
-						{submitStatus.message}
-					</p>
-				)}
+				<p
+					className={cn(
+						'flex min-h-6 items-center gap-2 text-sm lg:absolute lg:right-0 lg:bottom-10 lg:text-xl',
+						submitStatus.type === 'error' ? 'text-danger' : 'text-success'
+					)}
+				>
+					{submitStatus.type === 'success' && <CircleCheck />}
+					{submitStatus.type === 'error' && <CircleAlert />}
+					{submitStatus.message}
+				</p>
 
-				<div className='mt-20 flex justify-end gap-4'>
+				<div className='mt-8 flex justify-end gap-3 lg:mt-20 lg:gap-4'>
 					<Button
 						type='reset'
 						variant='secondary'
-						className='text-xl'
+						className='lg:text-xl'
 						onClick={() => {
 							setFormData(INITIAL_FORM_DATA)
 							setFormErrors({})
@@ -238,7 +244,7 @@ export function ContactForm() {
 						<ListRestart />
 						Reset
 					</Button>
-					<Button type='submit' className='text-xl' disabled={isLoading}>
+					<Button type='submit' className='lg:text-xl' disabled={isLoading}>
 						<Send />
 						Submit Form
 					</Button>

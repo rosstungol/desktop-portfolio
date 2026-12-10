@@ -42,7 +42,7 @@ export function SceneInstruction({ text }: SceneInstructionProps) {
 
 	return (
 		<ViewTransition>
-			<div className='glass-bg card-border pointer-events-none fixed bottom-28 left-1/2 z-20 flex w-max -translate-x-1/2 items-center rounded-xl px-4 pt-2 pb-3 text-neutral-200'>
+			<div className='glass-bg card-border text-fg pointer-events-none fixed bottom-28 left-1/2 z-20 flex w-max -translate-x-1/2 items-center rounded-xl px-4 pt-2 pb-3'>
 				<p className='font-mono text-sm leading-none font-bold md:text-base'>
 					<span ref={textRef} className='mr-1.5' />
 					<span className='cursor text-xl'>▊</span>

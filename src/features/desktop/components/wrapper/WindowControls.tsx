@@ -15,21 +15,21 @@ export function WindowControls({ target }: { target: WindowKey }) {
 		<div className='flex gap-3'>
 			<button
 				type='button'
-				className='size-5 rounded-full bg-red-400'
+				className='bg-danger size-5 rounded-full'
 				aria-label='Close window'
 				title='Close window'
 				onClick={() => closeWindow(target)}
 			/>
 			<button
 				type='button'
-				className='size-5 rounded-full bg-yellow-400'
+				className='bg-warning size-5 rounded-full'
 				aria-label='Minimize window'
 				title='Minimize window'
 				onClick={() => minimizeWindow(target)}
 			/>
 			<button
 				type='button'
-				className='size-5 cursor-not-allowed rounded-full bg-green-400 opacity-50'
+				className='bg-success size-5 cursor-not-allowed rounded-full opacity-50'
 				aria-label='Maximize unavailable'
 				title='Maximize unavailable'
 				disabled={true}

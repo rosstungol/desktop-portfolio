@@ -18,9 +18,8 @@ type IconLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 }
 
 const baseStyles =
-	'flex-center w-fit cursor-pointer bg-slate-600/20 font-bold text-neutral-200'
-const hoverStyles =
-	'transition-colors hover:bg-slate-100 hover:text-neutral-950'
+	'flex-center w-fit cursor-pointer bg-action-muted font-bold text-fg'
+const hoverStyles = 'transition-colors hover:bg-action hover:text-fg-inverse'
 
 const sizeStyles: Record<IconLinkSize, string> = {
 	sm: 'p-2',
