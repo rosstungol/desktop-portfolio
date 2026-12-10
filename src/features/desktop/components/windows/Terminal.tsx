@@ -6,6 +6,7 @@ import {
 	useState,
 } from 'react'
 
+import { resume } from '@/data/constants'
 import { downloadResume } from '@/utils/downloadResume'
 
 import { about, help, kitten, skills } from '../../data/constants/terminal'
@@ -96,6 +97,17 @@ function Terminal() {
 				break
 
 			case 'cv':
+				if (!resume.enabled) {
+					setOutput((prev) => [
+						...prev,
+						{ id: outputId(), content: <Prompt command={inputValue} /> },
+						{
+							id: outputId(),
+							content: `command not found: ${inputValue.trim()}`,
+						},
+					])
+					break
+				}
 				downloadResume()
 				setOutput((prev) => [
 					...prev,

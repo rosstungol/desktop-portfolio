@@ -1,4 +1,4 @@
-import { aboutText, skillsList } from '@/data/constants'
+import { aboutText, resume, skillsList } from '@/data/constants'
 
 export const about = (
 	<div className='terminal-output'>
@@ -41,10 +41,12 @@ export const help = (
 			<p>↳ displays my tech stack</p>
 		</div>
 
-		<div className='output-section'>
-			<h3 className='subheading'>cv</h3>
-			<p>↳ downloads my resumé</p>
-		</div>
+		{resume.enabled && (
+			<div className='output-section'>
+				<h3 className='subheading'>cv</h3>
+				<p>↳ downloads my resumé</p>
+			</div>
+		)}
 
 		<div className='output-section'>
 			<h3 className='subheading'>help</h3>

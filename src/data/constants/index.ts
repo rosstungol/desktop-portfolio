@@ -36,4 +36,5 @@ export const skillsList = {
 export const resume = {
 	filePath: `${import.meta.env.BASE_URL}Ross-Tungol-Resume.pdf`,
 	fileName: 'Ross-Tungol-Resume.pdf',
+	enabled: false,
 }

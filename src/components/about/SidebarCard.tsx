@@ -48,18 +48,20 @@ export function SidebarCard() {
 						</a>
 					</li>
 				))}
-				<li>
-					<a
-						href={resume.filePath}
-						className={linkClassName}
-						target='_blank'
-						rel='noopener noreferrer'
-						onClick={handleResumeClick}
-					>
-						Resume
-						<File size={20} />
-					</a>
-				</li>
+				{resume.enabled && (
+					<li>
+						<a
+							href={resume.filePath}
+							className={linkClassName}
+							target='_blank'
+							rel='noopener noreferrer'
+							onClick={handleResumeClick}
+						>
+							Resume
+							<File size={20} />
+						</a>
+					</li>
+				)}
 			</ul>
 		</div>
 	)
