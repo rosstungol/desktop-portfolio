@@ -28,7 +28,7 @@ export function Dock() {
 
 	useGSAP(() => {
 		const dock = dockRef.current
-		if (!dock || prefersReducedMotion()) return
+		if (!dock) return
 
 		// Pointer events can fire far faster than frames; coalesce them into one
 		// magnification pass per frame.
@@ -55,16 +55,6 @@ export function Dock() {
 			})
 		}
 
-		const renderMagnification = () => {
-			frameId = 0
-			animateIcons(pointerX)
-		}
-
-		const handleMouseMove = (e: MouseEvent) => {
-			pointerX = e.clientX
-			if (frameId === 0) frameId = requestAnimationFrame(renderMagnification)
-		}
-
 		const resetIcons = () => {
 			// Cancel a pending frame so it cannot re-magnify after we reset.
 			if (frameId !== 0) {
@@ -83,6 +73,24 @@ export function Dock() {
 					overwrite: 'auto',
 				})
 			})
+		}
+
+		const renderMagnification = () => {
+			frameId = 0
+			if (prefersReducedMotion()) {
+				resetIcons()
+				return
+			}
+			animateIcons(pointerX)
+		}
+
+		const handleMouseMove = (e: MouseEvent) => {
+			if (prefersReducedMotion()) {
+				resetIcons()
+				return
+			}
+			pointerX = e.clientX
+			if (frameId === 0) frameId = requestAnimationFrame(renderMagnification)
 		}
 
 		dock.addEventListener('mousemove', handleMouseMove)
