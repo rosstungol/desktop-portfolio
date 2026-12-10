@@ -63,8 +63,9 @@ export function App() {
 
 	const openSheet = (kind: SheetKind) => {
 		if (sheet.open || (sheet.kind === kind && sheet.requested)) return
-		setSheet({ kind, ...requestWork(initialWorkState, sceneState) })
-		if (sceneState !== 'focus') handleFocus()
+		const next = requestWork(sheet, sceneState)
+		setSheet({ kind, ...next })
+		if (next.requested) handleFocus()
 	}
 
 	const handleSheetClose = () => {
