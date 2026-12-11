@@ -26,7 +26,7 @@ Render path (`App.tsx`):
 - all viewports → `WorkplaceScene` (lazy-loaded, 3D), with `MobileOverlay` (name + dock-style nav) added under 1024px once loading ends (`useIsMobile`)
 - mobile intro end → `MobileToast` below the nav, fades out after a few seconds; never rendered on desktop
 - mobile `work` after loading → `focus` + canvas dim, then `BottomSheetModal` with `AboutGrid` once the focus tween completes (immediately if already focused); close → slide sheet down, `idle`, and dim fade-out
-- `Resume` is a sidebar link alongside the social links: desktop opens the resume window, mobile opens `resume.filePath` in a new tab. The window's `Open in new tab` link opens the PDF in a new tab.
+- Resume access/view/download surfaces and the show/hide toggle are documented in [resume.md](resume.md).
 
 `sceneState` is passed down to the camera controller and DOM overlays. No router, no data fetching — all content is static constants.
 
